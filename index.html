@@ -173,19 +173,17 @@ $("applyForm").addEventListener("submit", async event => {
   const role = $("role").value;
   $("submitBtn").disabled = true;
 
-  const { data: approved, error: countError } = await db
-    .from("applications")
-    .select("id")
-    .eq("role", role)
-    .eq("status", "Aprovado");
+  // Consulta somente os totais públicos, sem expor os registros dos candidatos.
+  const { data: counts, error: countError } = await db.rpc("get_recruitment_counts");
 
-  if (countError) {
-    message("formStatus", "Não foi possível verificar as vagas. Tente novamente mais tarde.", "err");
+  if (countError || !counts) {
+    message("formStatus", "Não foi possível verificar as vagas agora. Tente novamente mais tarde.", "err");
     $("submitBtn").disabled = false;
     return;
   }
 
-  if ((approved || []).length >= MAX[role]) {
+  const approvedCount = Number(counts[role] || 0);
+  if (approvedCount >= MAX[role]) {
     message("formStatus", "As vagas deste cargo já foram preenchidas.", "err");
     $("submitBtn").disabled = false;
     return;
