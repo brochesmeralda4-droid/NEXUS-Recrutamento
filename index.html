@@ -230,16 +230,37 @@ $("forgotBtn").addEventListener("click", async () => {
   }
 
   $("forgotBtn").disabled = true;
+  $("forgotBtn").textContent = "Enviando...";
   const { error } = await db.auth.resetPasswordForEmail(email, {
     redirectTo: SITE_URL
   });
   $("forgotBtn").disabled = false;
+  $("forgotBtn").textContent = "Esqueci minha senha";
 
   if (error) {
-    message("loginStatus", "Não foi possível enviar o e-mail de recuperação. Confira a configuração de Redirect URLs no Supabase.", "err");
+    const detail = String(error.message || "").toLowerCase();
+    if (detail.includes("rate limit") || detail.includes("email rate") || detail.includes("too many")) {
+      message(
+        "loginStatus",
+        "O Supabase atingiu o limite temporário de envio de e-mails. O código está funcionando, mas o serviço bloqueou novas mensagens. Aguarde o limite liberar antes de tentar novamente. Não clique repetidamente.",
+        "err"
+      );
+    } else if (detail.includes("redirect") || detail.includes("url")) {
+      message(
+        "loginStatus",
+        "O Supabase recusou o endereço de retorno. Confira Authentication → URL Configuration e permita exatamente o endereço do GitHub Pages.",
+        "err"
+      );
+    } else {
+      message(
+        "loginStatus",
+        "O Supabase não conseguiu enviar o e-mail. Confira a configuração de e-mail do projeto e tente novamente mais tarde.",
+        "err"
+      );
+    }
     return;
   }
-  message("loginStatus", "Se esse e-mail estiver cadastrado, você receberá um link para redefinir a senha. Confira também o spam.", "ok");
+  message("loginStatus", "Solicitação enviada. Se o e-mail estiver cadastrado, confira sua caixa de entrada e a pasta de spam.", "ok");
 });
 
 // Salva a nova senha depois que o usuário abre o link enviado por e-mail.
