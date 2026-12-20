@@ -1,95 +1,442 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#100d1c"><title>NEXUS | Recrutamento</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100d1c">
+<title>NEXUS | Recrutamento</title>
 <style>
 :root{color-scheme:dark;--bg:#0b0912;--panel:#171323;--line:#3a2d50;--purple:#9864ed;--muted:#b9aecb}
-*{box-sizing:border-box}body{margin:0;padding:22px 14px;background:radial-gradient(ellipse at top,#2b1945,var(--bg) 55%);color:#f7f2ff;font-family:system-ui,Arial,sans-serif}main{max-width:850px;margin:auto}.hero{text-align:center;padding:18px 0 24px}.logo{width:60px;height:60px;margin:auto auto 12px;border-radius:18px;background:linear-gradient(135deg,#a879ff,#6338ad);display:grid;place-items:center;font-size:28px}h1{margin:0 0 7px;font-size:clamp(28px,6vw,40px)}.hero p,.muted{color:var(--muted)}.panel{background:#171323f2;border:1px solid var(--line);border-radius:19px;padding:clamp(17px,4vw,28px);margin-bottom:16px}.notice{background:#281d3c;border:1px solid #5d4382;border-radius:12px;padding:12px;font-size:13px;line-height:1.5;margin-bottom:18px}.stock{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}.stock div{background:#211a30;border:1px solid var(--line);border-radius:12px;text-align:center;padding:12px}.stock b{display:block;font-size:26px;color:#c6a5ff}.stock span{font-size:12px;color:var(--muted)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{margin-bottom:14px}.full{grid-column:1/-1}label{display:block;font-weight:700;font-size:13px;margin-bottom:7px}input,select,textarea{width:100%;padding:12px;background:#100d19;color:#fff;border:1px solid #49385f;border-radius:10px;font:inherit;font-size:14px}textarea{min-height:95px;resize:vertical}button{border:0;border-radius:10px;padding:12px 16px;background:linear-gradient(100deg,#8755df,#b174ff);color:#fff;font-weight:800;cursor:pointer}button:disabled{opacity:.5}.wide{width:100%}.check{display:flex;gap:9px;font-size:12px;color:#d4cadd;margin:4px 0 16px}.check input{width:auto}.status{display:none;padding:12px;border-radius:10px;margin-top:12px;font-size:13px}.ok{display:block;background:#173425;color:#c9f5d8}.err{display:block;background:#3b2026;color:#ffd9df}.admin details{background:#171323;border:1px solid var(--line);border-radius:15px;padding:14px}.admin summary{cursor:pointer;color:#cbb2ff;font-weight:750}.candidate{background:#211a30;border:1px solid var(--line);border-radius:12px;padding:13px;margin:10px 0;font-size:13px;line-height:1.5;overflow-wrap:anywhere}.candidate button{margin:5px 6px 0 0;padding:9px 12px;font-size:12px}.danger{background:#783c55}.hidden{display:none!important}footer{text-align:center;color:#8e829e;font-size:11px;margin:18px}
+*{box-sizing:border-box}
+body{margin:0;padding:22px 14px;background:radial-gradient(ellipse at top,#2b1945,var(--bg) 55%);color:#f7f2ff;font-family:system-ui,Arial,sans-serif}
+main{max-width:850px;margin:auto}
+.hero{text-align:center;padding:18px 0 24px}
+.logo{width:60px;height:60px;margin:auto auto 12px;border-radius:18px;background:linear-gradient(135deg,#a879ff,#6338ad);display:grid;place-items:center;font-size:28px}
+h1{margin:0 0 7px;font-size:clamp(28px,6vw,40px)}
+.hero p,.muted{color:var(--muted)}
+.panel{background:#171323f2;border:1px solid var(--line);border-radius:19px;padding:clamp(17px,4vw,28px);margin-bottom:16px}
+.notice{background:#281d3c;border:1px solid #5d4382;border-radius:12px;padding:12px;font-size:13px;line-height:1.5;margin-bottom:18px}
+.stock{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+.stock div{background:#211a30;border:1px solid var(--line);border-radius:12px;text-align:center;padding:12px}
+.stock b{display:block;font-size:26px;color:#c6a5ff}
+.stock span{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{margin-bottom:14px}
+.full{grid-column:1/-1}
+label{display:block;font-weight:700;font-size:13px;margin-bottom:7px}
+input,select,textarea{width:100%;padding:12px;background:#100d19;color:#fff;border:1px solid #49385f;border-radius:10px;font:inherit;font-size:14px}
+textarea{min-height:95px;resize:vertical}
+button{border:0;border-radius:10px;padding:12px 16px;background:linear-gradient(100deg,#8755df,#b174ff);color:#fff;font-weight:800;cursor:pointer}
+button:disabled{opacity:.5}
+.wide{width:100%}
+.check{display:flex;gap:9px;font-size:12px;color:#d4cadd;margin:4px 0 16px}
+.check input{width:auto}
+.status{display:none;padding:12px;border-radius:10px;margin-top:12px;font-size:13px;line-height:1.45}
+.ok{display:block;background:#173425;color:#c9f5d8}
+.err{display:block;background:#3b2026;color:#ffd9df}
+.admin details{background:#171323;border:1px solid var(--line);border-radius:15px;padding:14px}
+.admin summary{cursor:pointer;color:#cbb2ff;font-weight:750}
+.candidate{background:#211a30;border:1px solid var(--line);border-radius:12px;padding:13px;margin:10px 0;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+.candidate button{margin:5px 6px 0 0;padding:9px 12px;font-size:12px}
+.danger{background:#783c55}
+.secondary{background:#403451;margin-top:10px}
+.hidden{display:none!important}
+footer{text-align:center;color:#8e829e;font-size:11px;margin:18px}
 @media(max-width:560px){.grid{grid-template-columns:1fr}.full{grid-column:auto}}
 </style>
 </head>
-<body><main>
-<header class="hero"><div class="logo">✦</div><h1>NEXUS RECRUTAMENTO</h1><p>Inscrições para a equipe • Discord & Roblox Studio</p></header>
+<body>
+<main>
+<header class="hero">
+  <div class="logo">✦</div>
+  <h1>NEXUS RECRUTAMENTO</h1>
+  <p>Inscrições para a equipe • Discord &amp; Roblox Studio</p>
+</header>
+
 <section class="panel">
-<div class="notice"><b>Processo seletivo:</b> preencha os dados corretamente. Todas as inscrições serão analisadas pelo proprietário. Enviar o formulário não garante contratação.</div>
-<div class="stock"><div><b id="staffSlots">5</b><span>Vagas Staff disponíveis</span></div><div><b id="adminSlots">1</b><span>Vaga Admin disponível</span></div></div>
-<form id="applyForm"><div class="grid">
-<div class="field"><label for="discord">Usuário do Discord *</label><input id="discord" maxlength="80" required placeholder="@seuusuario"></div>
-<div class="field"><label for="roblox">Usuário do Roblox *</label><input id="roblox" maxlength="50" required placeholder="Seu username"></div>
-<div class="field"><label for="role">Cargo desejado *</label><select id="role" required><option value="">Selecione</option><option>Staff</option><option>Admin</option></select></div>
-<div class="field"><label for="age">Faixa etária *</label><select id="age" required><option value="">Selecione</option><option>13–15</option><option>16–17</option><option>18 ou mais</option><option>Prefiro não informar</option></select></div>
-<div class="field full"><label for="discordExp">Experiência com Discord *</label><textarea id="discordExp" required maxlength="1500" placeholder="Já moderou servidores? Conhece regras e ferramentas de moderação?"></textarea></div>
-<div class="field full"><label for="studioExp">Experiência com Roblox Studio *</label><textarea id="studioExp" required maxlength="1500" placeholder="Sabe construir, programar em Lua, criar GUIs ou testar jogos?"></textarea></div>
-<div class="field full"><label for="motivation">Por que deseja entrar na equipe? *</label><textarea id="motivation" required maxlength="1500" placeholder="Como você pode contribuir com a equipe?"></textarea></div>
-</div><label class="check"><input id="agree" type="checkbox" required><span>Confirmo que as informações são verdadeiras e entendo que minha inscrição será revisada.</span></label>
-<button id="submitBtn" class="wide">Enviar candidatura</button><div id="formStatus" class="status" role="status"></div></form>
+  <div class="notice"><b>Processo seletivo:</b> preencha os dados corretamente. Todas as inscrições serão analisadas pelo proprietário. Enviar o formulário não garante contratação.</div>
+  <div class="stock">
+    <div><b id="staffSlots">5</b><span>Vagas Staff disponíveis</span></div>
+    <div><b id="adminSlots">1</b><span>Vaga Admin disponível</span></div>
+  </div>
+  <form id="applyForm">
+    <div class="grid">
+      <div class="field"><label for="discord">Usuário do Discord *</label><input id="discord" maxlength="80" required placeholder="@seuusuario"></div>
+      <div class="field"><label for="roblox">Usuário do Roblox *</label><input id="roblox" maxlength="50" required placeholder="Seu username"></div>
+      <div class="field"><label for="role">Cargo desejado *</label><select id="role" required><option value="">Selecione</option><option>Staff</option><option>Admin</option></select></div>
+      <div class="field"><label for="age">Faixa etária *</label><select id="age" required><option value="">Selecione</option><option>13–15</option><option>16–17</option><option>18 ou mais</option><option>Prefiro não informar</option></select></div>
+      <div class="field full"><label for="discordExp">Experiência com Discord *</label><textarea id="discordExp" required maxlength="1500" placeholder="Já moderou servidores? Conhece regras e ferramentas de moderação?"></textarea></div>
+      <div class="field full"><label for="studioExp">Experiência com Roblox Studio *</label><textarea id="studioExp" required maxlength="1500" placeholder="Sabe construir, programar em Lua, criar GUIs ou testar jogos?"></textarea></div>
+      <div class="field full"><label for="motivation">Por que deseja entrar na equipe? *</label><textarea id="motivation" required maxlength="1500" placeholder="Como você pode contribuir com a equipe?"></textarea></div>
+    </div>
+    <label class="check"><input id="agree" type="checkbox" required><span>Confirmo que as informações são verdadeiras e entendo que minha inscrição será revisada.</span></label>
+    <button id="submitBtn" class="wide" type="submit">Enviar candidatura</button>
+    <div id="formStatus" class="status" role="status"></div>
+  </form>
 </section>
-<section class="admin"><details><summary>Área privada do proprietário</summary><div style="padding-top:14px">
-<div id="loginPanel"><p class="muted">Entre com o e-mail e a senha cadastrados em Supabase Authentication. Somente a conta autorizada poderá revisar as candidaturas.</p>
-<div class="field"><label for="email">E-mail</label><input id="email" type="email" autocomplete="username"></div>
-<div class="field"><label for="password">Senha</label><input id="password" type="password" autocomplete="current-password"></div>
-<button id="loginBtn">Entrar</button><div id="loginStatus" class="status"></div></div>
-<div id="dashboard" class="hidden"><p id="signedIn" class="muted"></p><button id="refreshBtn">Atualizar inscrições</button> <button id="logoutBtn" class="danger">Sair</button><div id="applications"></div></div>
-</div></details></section>
+
+<section class="admin">
+<details id="adminDetails">
+  <summary>Área privada do proprietário</summary>
+  <div style="padding-top:14px">
+    <div id="loginPanel">
+      <p class="muted">Entre com o e-mail e a senha cadastrados em Supabase Authentication. Somente a conta autorizada poderá revisar as candidaturas.</p>
+      <div class="field"><label for="email">E-mail</label><input id="email" type="email" autocomplete="username"></div>
+      <div class="field"><label for="password">Senha</label><input id="password" type="password" autocomplete="current-password"></div>
+      <button id="loginBtn" type="button">Entrar</button>
+      <button id="forgotBtn" class="secondary" type="button">Esqueci minha senha</button>
+      <div id="loginStatus" class="status" role="status"></div>
+    </div>
+
+    <div id="recoveryPanel" class="hidden">
+      <h2>Redefinir senha</h2>
+      <p class="muted">Digite uma nova senha para sua conta administrativa.</p>
+      <div class="field"><label for="newPassword">Nova senha</label><input id="newPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Mínimo de 8 caracteres"></div>
+      <div class="field"><label for="confirmPassword">Confirmar nova senha</label><input id="confirmPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Digite novamente"></div>
+      <button id="savePasswordBtn" type="button">Salvar nova senha</button>
+      <button id="backLoginBtn" class="secondary" type="button">Voltar ao login</button>
+      <div id="recoveryStatus" class="status" role="status"></div>
+    </div>
+
+    <div id="dashboard" class="hidden">
+      <p id="signedIn" class="muted"></p>
+      <button id="refreshBtn" type="button">Atualizar inscrições</button>
+      <button id="logoutBtn" class="danger" type="button">Sair</button>
+      <div id="applications"></div>
+    </div>
+  </div>
+</details>
+</section>
 <footer>NEXUS Recrutamento • Nunca informe senhas do Discord ou Roblox neste formulário.</footer>
 </main>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-// 1) Cole aqui a Project URL e a chave publishable/anon do seu projeto Supabase.
-// Nunca coloque a chave secret ou service_role neste site.
+// Use somente a Project URL e a chave publishable/anon.
+// NUNCA coloque uma chave sb_secret ou service_role neste arquivo.
 const SUPABASE_URL = "https://nbysjjvtojhjhhldpxwq.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_IIovpnimr0Hy0PlA4q1C1Q_8GvfLou_";
-const MAX = {Staff:5, Admin:1};
+const SITE_URL = "https://brochesmeralda4-droid.github.io/NEXUS-Recrutamento/";
+const MAX = { Staff: 5, Admin: 1 };
 const $ = id => document.getElementById(id);
+
 let db = null;
-function message(id,text,kind){const el=$(id);el.textContent=text;el.className="status "+kind}
-function configured(){return SUPABASE_URL.startsWith("https://")&&!SUPABASE_ANON_KEY.startsWith("COLE_")&&window.supabase}
-if(configured()) db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
-async function updateSlots(){
- if(!db)return;
- const {data:counts,error}=await db.rpc("get_recruitment_counts");
- if(error||!counts)return;
- $("staffSlots").textContent=Math.max(0,MAX.Staff-counts.Staff);
- $("adminSlots").textContent=Math.max(0,MAX.Admin-counts.Admin);
+let recoveryMode = false;
+
+function message(id, text, kind) {
+  const el = $(id);
+  el.textContent = text;
+  el.className = "status " + kind;
 }
-$("applyForm").addEventListener("submit",async e=>{
- e.preventDefault();
- if(!db){message("formStatus","O site ainda não foi conectado ao Supabase. O proprietário precisa configurar as duas chaves no código.","err");return}
- const role=$("role").value;
- const {data:approved,error:countErr}=await db.from("applications").select("id").eq("role",role).eq("status","Aprovado");
- if(countErr){message("formStatus","Não foi possível verificar as vagas. Tente novamente mais tarde.","err");return}
- if(approved.length>=MAX[role]){message("formStatus","As vagas deste cargo já foram preenchidas.","err");return}
- const record={discord:$("discord").value.trim(),roblox:$("roblox").value.trim(),role,age_range:$("age").value,discord_experience:$("discordExp").value.trim(),studio_experience:$("studioExp").value.trim(),motivation:$("motivation").value.trim()};
- const {error}=await db.from("applications").insert(record);
- if(error){message("formStatus","Não foi possível enviar. Verifique os campos ou tente novamente.","err");return}
- $("applyForm").reset();message("formStatus","Candidatura enviada! Ela ficará pendente até o proprietário revisar.","ok");updateSlots();
-});
-$("loginBtn").addEventListener("click",async()=>{
- if(!db){message("loginStatus","O site ainda não foi conectado ao Supabase.","err");return}
- const {data,error}=await db.auth.signInWithPassword({email:$("email").value,password:$("password").value});
- if(error){message("loginStatus","Não foi possível entrar. Confira e-mail e senha.","err");return}
- const {data:admin,error:adminError}=await db.from("admin_users").select("user_id").eq("user_id",data.user.id).maybeSingle();
- if(adminError||!admin){await db.auth.signOut();message("loginStatus","Esta conta não está autorizada como proprietária.","err");return}
- $("loginPanel").classList.add("hidden");$("dashboard").classList.remove("hidden");$("signedIn").textContent="Conectado como "+data.user.email;loadApplications();
-});
-async function loadApplications(){
- const root=$("applications");root.textContent="Carregando...";
- const {data,error}=await db.from("applications").select("*").order("created_at",{ascending:false});
- if(error){root.textContent="Erro ao carregar candidaturas.";return}
- root.innerHTML="";
- if(!data.length){root.textContent="Nenhuma candidatura recebida ainda.";return}
- data.forEach(a=>{
-  const card=document.createElement("article");card.className="candidate";
-  const heading=document.createElement("b");heading.textContent=`${a.role} • ${a.status} • ${new Date(a.created_at).toLocaleString("pt-BR")}`;card.append(heading);
-  const details=[`Discord: ${a.discord}`,`Roblox: ${a.roblox}`,`Faixa etária: ${a.age_range||"Não informada"}`,`Experiência Discord: ${a.discord_experience}`,`Experiência Roblox Studio: ${a.studio_experience}`,`Motivação: ${a.motivation}`];
-  details.forEach(t=>{const p=document.createElement("p");p.textContent=t;card.append(p)});
-  if(a.status==="Pendente"){
-   [["Aprovar","Aprovado"],["Recusar","Recusado"]].forEach(([label,status])=>{const b=document.createElement("button");b.textContent=label;b.className=status==="Recusado"?"danger":"";b.onclick=async()=>{b.disabled=true;const {error}=await db.from("applications").update({status}).eq("id",a.id);if(error){alert("Não foi possível atualizar. Confira as permissões e as vagas.");b.disabled=false}else{await loadApplications();await updateSlots()}};card.append(b)});
-  }root.append(card);
- });
+function clearMessage(id) {
+  const el = $(id);
+  el.textContent = "";
+  el.className = "status";
 }
-$("refreshBtn").onclick=()=>loadApplications();
-$("logoutBtn").onclick=async()=>{await db.auth.signOut();$("dashboard").classList.add("hidden");$("loginPanel").classList.remove("hidden")};
-if(db){updateSlots();db.auth.getSession().then(async({data})=>{if(data.session){const {data:admin}=await db.from("admin_users").select("user_id").eq("user_id",data.session.user.id).maybeSingle();if(admin){$("loginPanel").classList.add("hidden");$("dashboard").classList.remove("hidden");$("signedIn").textContent="Conectado como "+data.session.user.email;loadApplications()}}})}
-</script></body></html>
+function showPanel(panel) {
+  ["loginPanel", "recoveryPanel", "dashboard"].forEach(id => $(id).classList.add("hidden"));
+  $(panel).classList.remove("hidden");
+}
+function configured() {
+  return SUPABASE_URL.startsWith("https://") &&
+    SUPABASE_ANON_KEY.startsWith("sb_publishable_") &&
+    window.supabase;
+}
+
+if (configured()) {
+  db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+    auth: {
+      persistSession: true,
+      autoRefreshToken: true,
+      detectSessionInUrl: true,
+      flowType: "implicit"
+    }
+  });
+}
+
+async function updateSlots() {
+  if (!db) return;
+  const { data, error } = await db.rpc("get_recruitment_counts");
+  if (error || !data) return;
+  $("staffSlots").textContent = Math.max(0, MAX.Staff - Number(data.Staff || 0));
+  $("adminSlots").textContent = Math.max(0, MAX.Admin - Number(data.Admin || 0));
+}
+
+// Formulário público de candidatura.
+$("applyForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  if (!db) {
+    message("formStatus", "Não foi possível conectar ao Supabase. Avise o proprietário do site.", "err");
+    return;
+  }
+
+  const role = $("role").value;
+  $("submitBtn").disabled = true;
+
+  const { data: approved, error: countError } = await db
+    .from("applications")
+    .select("id")
+    .eq("role", role)
+    .eq("status", "Aprovado");
+
+  if (countError) {
+    message("formStatus", "Não foi possível verificar as vagas. Tente novamente mais tarde.", "err");
+    $("submitBtn").disabled = false;
+    return;
+  }
+
+  if ((approved || []).length >= MAX[role]) {
+    message("formStatus", "As vagas deste cargo já foram preenchidas.", "err");
+    $("submitBtn").disabled = false;
+    return;
+  }
+
+  const record = {
+    discord: $("discord").value.trim(),
+    roblox: $("roblox").value.trim(),
+    role,
+    age_range: $("age").value,
+    discord_experience: $("discordExp").value.trim(),
+    studio_experience: $("studioExp").value.trim(),
+    motivation: $("motivation").value.trim()
+  };
+
+  const { error } = await db.from("applications").insert(record);
+  $("submitBtn").disabled = false;
+
+  if (error) {
+    message("formStatus", "Não foi possível enviar a candidatura. Tente novamente.", "err");
+    return;
+  }
+
+  $("applyForm").reset();
+  message("formStatus", "Candidatura enviada! Ela ficará pendente até o proprietário revisar.", "ok");
+  updateSlots();
+});
+
+// Solicita um e-mail para redefinição de senha.
+$("forgotBtn").addEventListener("click", async () => {
+  clearMessage("loginStatus");
+  if (!db) {
+    message("loginStatus", "Conexão com Supabase indisponível.", "err");
+    return;
+  }
+
+  const email = $("email").value.trim();
+  if (!email) {
+    message("loginStatus", "Digite seu e-mail no campo acima e toque novamente em Esqueci minha senha.", "err");
+    $("email").focus();
+    return;
+  }
+
+  $("forgotBtn").disabled = true;
+  const { error } = await db.auth.resetPasswordForEmail(email, {
+    redirectTo: SITE_URL
+  });
+  $("forgotBtn").disabled = false;
+
+  if (error) {
+    message("loginStatus", "Não foi possível enviar o e-mail de recuperação. Confira a configuração de Redirect URLs no Supabase.", "err");
+    return;
+  }
+  message("loginStatus", "Se esse e-mail estiver cadastrado, você receberá um link para redefinir a senha. Confira também o spam.", "ok");
+});
+
+// Salva a nova senha depois que o usuário abre o link enviado por e-mail.
+$("savePasswordBtn").addEventListener("click", async () => {
+  clearMessage("recoveryStatus");
+  const password = $("newPassword").value;
+  const confirmation = $("confirmPassword").value;
+
+  if (password.length < 8) {
+    message("recoveryStatus", "A nova senha precisa ter pelo menos 8 caracteres.", "err");
+    return;
+  }
+  if (password !== confirmation) {
+    message("recoveryStatus", "As senhas não são iguais. Confira os dois campos.", "err");
+    return;
+  }
+  if (!db) {
+    message("recoveryStatus", "Conexão com Supabase indisponível.", "err");
+    return;
+  }
+
+  $("savePasswordBtn").disabled = true;
+  const { error } = await db.auth.updateUser({ password });
+  $("savePasswordBtn").disabled = false;
+
+  if (error) {
+    message("recoveryStatus", "Não foi possível atualizar a senha. O link pode ter expirado. Solicite outro e-mail de recuperação.", "err");
+    return;
+  }
+
+  $("newPassword").value = "";
+  $("confirmPassword").value = "";
+  recoveryMode = false;
+  await db.auth.signOut();
+  showPanel("loginPanel");
+  message("loginStatus", "Senha atualizada com sucesso! Entre usando sua nova senha.", "ok");
+});
+
+// Voltar ao formulário de login.
+$("backLoginBtn").addEventListener("click", () => {
+  recoveryMode = false;
+  showPanel("loginPanel");
+});
+
+// Login administrativo.
+$("loginBtn").addEventListener("click", async () => {
+  clearMessage("loginStatus");
+  if (!db) {
+    message("loginStatus", "Conexão com Supabase indisponível.", "err");
+    return;
+  }
+
+  $("loginBtn").disabled = true;
+  const { data, error } = await db.auth.signInWithPassword({
+    email: $("email").value.trim(),
+    password: $("password").value
+  });
+  $("loginBtn").disabled = false;
+
+  if (error) {
+    message("loginStatus", "Não foi possível entrar. Confira seu e-mail e sua senha.", "err");
+    return;
+  }
+
+  const { data: admin, error: adminError } = await db
+    .from("admin_users")
+    .select("user_id")
+    .eq("user_id", data.user.id)
+    .maybeSingle();
+
+  if (adminError || !admin) {
+    await db.auth.signOut();
+    message("loginStatus", "Esta conta não está autorizada como proprietária.", "err");
+    return;
+  }
+
+  $("password").value = "";
+  $("signedIn").textContent = "Conectado como " + data.user.email;
+  showPanel("dashboard");
+  loadApplications();
+});
+
+// Lista privada de candidaturas.
+async function loadApplications() {
+  const root = $("applications");
+  root.textContent = "Carregando...";
+
+  const { data, error } = await db
+    .from("applications")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    root.textContent = "Erro ao carregar candidaturas. Verifique as permissões do Supabase.";
+    return;
+  }
+
+  root.textContent = "";
+  if (!data || !data.length) {
+    root.textContent = "Nenhuma candidatura recebida ainda.";
+    return;
+  }
+
+  data.forEach(application => {
+    const card = document.createElement("article");
+    card.className = "candidate";
+
+    const heading = document.createElement("b");
+    heading.textContent = `${application.role} • ${application.status} • ${new Date(application.created_at).toLocaleString("pt-BR")}`;
+    card.append(heading);
+
+    const details = [
+      `Discord: ${application.discord}`,
+      `Roblox: ${application.roblox}`,
+      `Faixa etária: ${application.age_range || "Não informada"}`,
+      `Experiência Discord: ${application.discord_experience}`,
+      `Experiência Roblox Studio: ${application.studio_experience}`,
+      `Motivação: ${application.motivation}`
+    ];
+
+    details.forEach(value => {
+      const paragraph = document.createElement("p");
+      paragraph.textContent = value;
+      card.append(paragraph);
+    });
+
+    if (application.status === "Pendente") {
+      [["Aprovar", "Aprovado"], ["Recusar", "Recusado"]].forEach(([label, status]) => {
+        const button = document.createElement("button");
+        button.textContent = label;
+        if (status === "Recusado") button.className = "danger";
+
+        button.addEventListener("click", async () => {
+          button.disabled = true;
+          const { error: updateError } = await db
+            .from("applications")
+            .update({ status })
+            .eq("id", application.id);
+
+          if (updateError) {
+            alert("Não foi possível atualizar. Confira as permissões e as vagas.");
+            button.disabled = false;
+          } else {
+            await loadApplications();
+            await updateSlots();
+          }
+        });
+        card.append(button);
+      });
+    }
+
+    root.append(card);
+  });
+}
+
+$("refreshBtn").addEventListener("click", loadApplications);
+$("logoutBtn").addEventListener("click", async () => {
+  await db.auth.signOut();
+  showPanel("loginPanel");
+  $("password").value = "";
+});
+
+// Detecta o retorno do link de recuperação do Supabase.
+if (db) {
+  db.auth.onAuthStateChange(async (event, session) => {
+    if (event === "PASSWORD_RECOVERY") {
+      recoveryMode = true;
+      showPanel("recoveryPanel");
+      $("adminDetails").open = true;
+      return;
+    }
+
+    if (event === "SIGNED_IN" && session && !recoveryMode) {
+      // O painel só será aberto depois da verificação em admin_users no login.
+    }
+  });
+
+  updateSlots();
+
+  // Também reconhece links de recuperação que já chegaram com a sessão na URL.
+  db.auth.getSession().then(({ data }) => {
+    const hash = window.location.hash || "";
+    const isRecoveryLink = hash.includes("type=recovery") ||
+      new URLSearchParams(window.location.search).get("type") === "recovery";
+
+    if (isRecoveryLink) {
+      recoveryMode = true;
+      showPanel("recoveryPanel");
+      $("adminDetails").open = true;
+    } else if (data.session) {
+      // Não abre automaticamente a lista de candidaturas sem validar a autorização.
+      $("adminDetails").open = true;
+    }
+  });
+} else {
+  message("loginStatus", "Configuração do Supabase não carregou. Recarregue a página ou avise o proprietário.", "err");
+}
+</script>
+</body>
+</html>
